@@ -7,6 +7,7 @@
 CPP_SRCS += \
 ../Core/Src/main_program/arm_test.cpp \
 ../Core/Src/main_program/encoder_dc.cpp \
+../Core/Src/main_program/limit_sw.cpp \
 ../Core/Src/main_program/pid.cpp \
 ../Core/Src/main_program/servo.cpp 
 
@@ -27,6 +28,7 @@ OBJS += \
 ./Core/Src/main_program/dc_control.o \
 ./Core/Src/main_program/encoder_dc.o \
 ./Core/Src/main_program/initial.o \
+./Core/Src/main_program/limit_sw.o \
 ./Core/Src/main_program/pid.o \
 ./Core/Src/main_program/rtos_main.o \
 ./Core/Src/main_program/servo.o \
@@ -35,6 +37,7 @@ OBJS += \
 CPP_DEPS += \
 ./Core/Src/main_program/arm_test.d \
 ./Core/Src/main_program/encoder_dc.d \
+./Core/Src/main_program/limit_sw.d \
 ./Core/Src/main_program/pid.d \
 ./Core/Src/main_program/servo.d 
 
@@ -48,7 +51,7 @@ Core/Src/main_program/%.o Core/Src/main_program/%.su Core/Src/main_program/%.cyc
 clean: clean-Core-2f-Src-2f-main_program
 
 clean-Core-2f-Src-2f-main_program:
-	-$(RM) ./Core/Src/main_program/arm_test.cyclo ./Core/Src/main_program/arm_test.d ./Core/Src/main_program/arm_test.o ./Core/Src/main_program/arm_test.su ./Core/Src/main_program/dc_control.cyclo ./Core/Src/main_program/dc_control.d ./Core/Src/main_program/dc_control.o ./Core/Src/main_program/dc_control.su ./Core/Src/main_program/encoder_dc.cyclo ./Core/Src/main_program/encoder_dc.d ./Core/Src/main_program/encoder_dc.o ./Core/Src/main_program/encoder_dc.su ./Core/Src/main_program/initial.cyclo ./Core/Src/main_program/initial.d ./Core/Src/main_program/initial.o ./Core/Src/main_program/initial.su ./Core/Src/main_program/pid.cyclo ./Core/Src/main_program/pid.d ./Core/Src/main_program/pid.o ./Core/Src/main_program/pid.su ./Core/Src/main_program/rtos_main.cyclo ./Core/Src/main_program/rtos_main.d ./Core/Src/main_program/rtos_main.o ./Core/Src/main_program/rtos_main.su ./Core/Src/main_program/servo.cyclo ./Core/Src/main_program/servo.d ./Core/Src/main_program/servo.o ./Core/Src/main_program/servo.su ./Core/Src/main_program/servo_control.cyclo ./Core/Src/main_program/servo_control.d ./Core/Src/main_program/servo_control.o ./Core/Src/main_program/servo_control.su
+	-$(RM) ./Core/Src/main_program/arm_test.cyclo ./Core/Src/main_program/arm_test.d ./Core/Src/main_program/arm_test.o ./Core/Src/main_program/arm_test.su ./Core/Src/main_program/dc_control.cyclo ./Core/Src/main_program/dc_control.d ./Core/Src/main_program/dc_control.o ./Core/Src/main_program/dc_control.su ./Core/Src/main_program/encoder_dc.cyclo ./Core/Src/main_program/encoder_dc.d ./Core/Src/main_program/encoder_dc.o ./Core/Src/main_program/encoder_dc.su ./Core/Src/main_program/initial.cyclo ./Core/Src/main_program/initial.d ./Core/Src/main_program/initial.o ./Core/Src/main_program/initial.su ./Core/Src/main_program/limit_sw.cyclo ./Core/Src/main_program/limit_sw.d ./Core/Src/main_program/limit_sw.o ./Core/Src/main_program/limit_sw.su ./Core/Src/main_program/pid.cyclo ./Core/Src/main_program/pid.d ./Core/Src/main_program/pid.o ./Core/Src/main_program/pid.su ./Core/Src/main_program/rtos_main.cyclo ./Core/Src/main_program/rtos_main.d ./Core/Src/main_program/rtos_main.o ./Core/Src/main_program/rtos_main.su ./Core/Src/main_program/servo.cyclo ./Core/Src/main_program/servo.d ./Core/Src/main_program/servo.o ./Core/Src/main_program/servo.su ./Core/Src/main_program/servo_control.cyclo ./Core/Src/main_program/servo_control.d ./Core/Src/main_program/servo_control.o ./Core/Src/main_program/servo_control.su
 
 .PHONY: clean-Core-2f-Src-2f-main_program
 

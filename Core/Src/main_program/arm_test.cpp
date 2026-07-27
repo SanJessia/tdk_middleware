@@ -41,6 +41,7 @@ int arm_init(void)
     servo_wrist.attach(&htim4, TIM_CHANNEL_4, 6.6667f, 1500);
     elbow.attach(&htim23, 26400.0f, &htim12, TIM_CHANNEL_1, GPIOD, GPIO_PIN_11);
     shoulder.attach(&htim23, 26400.0f, &htim12, TIM_CHANNEL_2, GPIOD, GPIO_PIN_10);
+
     
 
     return 0;
@@ -53,6 +54,9 @@ void homing()
     elbow.setTargetAngleAfter(0,300.0f,2000);
     shoulder.setTargetAngleAfter(0,300.0f,2000);
     // 持續檢查，直到開關被穩穩按下
+    while (!elbow_homing_switch.isPressed()) {
+    osDelay(5); 
+    }
     while (!shoulder_homing_switch.isPressed()) {
         osDelay(5); 
     }
@@ -60,9 +64,7 @@ void homing()
     is_homing_done[1] = true;
 
 
-    while (!elbow_homing_switch.isPressed()) {
-        osDelay(5); 
-    }
+
 
     // 撞到了！立刻重置馬達計數，這裡就是絕對 0 度
     elbow.reset();
