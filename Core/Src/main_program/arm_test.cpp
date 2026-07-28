@@ -5,7 +5,7 @@
 #include "encoder_dc.hpp"
 #include "pid.hpp"
 #include "limit_sw.hpp"
-extern TIM_HandleTypeDef htim4, htim23, htim12; 
+extern TIM_HandleTypeDef htim4, htim23, htim12,htim24; 
 Servo servo_base, servo_rotate, servo_claw, servo_wrist;
 Encoder elbow(5.0f, 0.0f, 0.0f, 3199.0f),
         shoulder(5.0f, 0.0f, 0.0f, 3199.0f);
@@ -35,12 +35,14 @@ int arm_init(void)
 	  HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
       
     
-    servo_base.attach(&htim4, TIM_CHANNEL_1, 6.6667f, 1500);
-    servo_rotate.attach(&htim4, TIM_CHANNEL_2, 6.6667f, 1500);
+    servo_base.attach(&htim4, TIM_CHANNEL_1, 6.6667f, 1500);//PD12
+    servo_rotate.attach(&htim4, TIM_CHANNEL_2, 6.6667f, 1500);//
     servo_claw.attach(&htim4, TIM_CHANNEL_3, 6.6667f, 1500);
     servo_wrist.attach(&htim4, TIM_CHANNEL_4, 6.6667f, 1500);
-    elbow.attach(&htim23, 26400.0f, &htim12, TIM_CHANNEL_1, GPIOD, GPIO_PIN_11);
-    shoulder.attach(&htim23, 26400.0f, &htim12, TIM_CHANNEL_2, GPIOD, GPIO_PIN_10);
+    elbow.attach(&htim23, 26400.0f, &htim12, TIM_CHANNEL_1, GPIOD, GPIO_PIN_11, GPIOD, GPIO_PIN_10);
+    shoulder.attach(&htim24, 26400.0f, &htim12, TIM_CHANNEL_2, GPIOG, GPIO_PIN_5, GPIOG, GPIO_PIN_6);
+    elbow.setTargetRPM(0.0f);
+    shoulder.setTargetRPM(0.0f);
 
     
 
@@ -54,21 +56,9 @@ void homing()
     elbow.setTargetAngleAfter(0,300.0f,2000);
     shoulder.setTargetAngleAfter(0,300.0f,2000);
     // 持續檢查，直到開關被穩穩按下
-    while (!elbow_homing_switch.isPressed()) {
-    osDelay(5); 
-    }
-    while (!shoulder_homing_switch.isPressed()) {
+    while (is_homing_done[0] == false && is_homing_done[1] == false) {
         osDelay(5); 
     }
-    shoulder.reset();
-    is_homing_done[1] = true;
-
-
-
-
-    // 撞到了！立刻重置馬達計數，這裡就是絕對 0 度
-    elbow.reset();
-    is_homing_done[0] = true;
 
 
 

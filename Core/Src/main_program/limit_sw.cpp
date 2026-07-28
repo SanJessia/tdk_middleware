@@ -6,7 +6,6 @@ LimitSwitch::LimitSwitch(GPIO_TypeDef* port, uint16_t pin, uint32_t debounce_del
     last_interrupt_time = 0;
 }
 
-// 👉 專門放在 EXTI_Callback 裡面的防彈跳檢查
 bool LimitSwitch::checkInterrupt() {
     uint32_t current_time = HAL_GetTick();
     

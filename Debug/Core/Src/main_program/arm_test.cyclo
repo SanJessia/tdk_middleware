@@ -1,10 +1,10 @@
 ../Core/Inc/limit_sw.hpp:21:14:uint16_t LimitSwitch::getPin() const	1
 ../Core/Src/main_program/arm_test.cpp:20:5:int arm_init()	1
-../Core/Src/main_program/arm_test.cpp:49:6:void homing()	3
-../Core/Src/main_program/arm_test.cpp:76:5:int arm_test()	1
-../Core/Src/main_program/arm_test.cpp:99:10:void cpp_arm_init()	1
-../Core/Src/main_program/arm_test.cpp:103:10:void cpp_arm_test()	1
-../Core/Src/main_program/arm_test.cpp:107:10:void cpp_arm_update()	1
-../Core/Src/main_program/arm_test.cpp:113:10:void arm_exti_handler(uint16_t)	5
-../Core/Src/main_program/arm_test.cpp:133:1:void __static_initialization_and_destruction_0()	1
-../Core/Src/main_program/arm_test.cpp:133:1:cpp)	1
+../Core/Src/main_program/arm_test.cpp:51:6:void homing()	4
+../Core/Src/main_program/arm_test.cpp:66:5:int arm_test()	1
+../Core/Src/main_program/arm_test.cpp:89:10:void cpp_arm_init()	1
+../Core/Src/main_program/arm_test.cpp:93:10:void cpp_arm_test()	1
+../Core/Src/main_program/arm_test.cpp:97:10:void cpp_arm_update()	1
+../Core/Src/main_program/arm_test.cpp:103:10:void arm_exti_handler(uint16_t)	5
+../Core/Src/main_program/arm_test.cpp:123:1:void __static_initialization_and_destruction_0()	1
+../Core/Src/main_program/arm_test.cpp:123:1:cpp)	1

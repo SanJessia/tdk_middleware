@@ -209,6 +209,30 @@ void HAL_TIM_Encoder_MspInit(TIM_HandleTypeDef* htim_encoder)
 
     /* USER CODE END TIM23_MspInit 1 */
   }
+  else if(htim_encoder->Instance==TIM24)
+  {
+    /* USER CODE BEGIN TIM24_MspInit 0 */
+
+    /* USER CODE END TIM24_MspInit 0 */
+    /* Peripheral clock enable */
+    __HAL_RCC_TIM24_CLK_ENABLE();
+
+    __HAL_RCC_GPIOF_CLK_ENABLE();
+    /**TIM24 GPIO Configuration
+    PF11     ------> TIM24_CH1
+    PF12     ------> TIM24_CH2
+    */
+    GPIO_InitStruct.Pin = GPIO_PIN_11|GPIO_PIN_12;
+    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+    GPIO_InitStruct.Alternate = GPIO_AF14_TIM24;
+    HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
+
+    /* USER CODE BEGIN TIM24_MspInit 1 */
+
+    /* USER CODE END TIM24_MspInit 1 */
+  }
 
 }
 
@@ -405,6 +429,24 @@ void HAL_TIM_Encoder_MspDeInit(TIM_HandleTypeDef* htim_encoder)
     /* USER CODE BEGIN TIM23_MspDeInit 1 */
 
     /* USER CODE END TIM23_MspDeInit 1 */
+  }
+  else if(htim_encoder->Instance==TIM24)
+  {
+    /* USER CODE BEGIN TIM24_MspDeInit 0 */
+
+    /* USER CODE END TIM24_MspDeInit 0 */
+    /* Peripheral clock disable */
+    __HAL_RCC_TIM24_CLK_DISABLE();
+
+    /**TIM24 GPIO Configuration
+    PF11     ------> TIM24_CH1
+    PF12     ------> TIM24_CH2
+    */
+    HAL_GPIO_DeInit(GPIOF, GPIO_PIN_11|GPIO_PIN_12);
+
+    /* USER CODE BEGIN TIM24_MspDeInit 1 */
+
+    /* USER CODE END TIM24_MspDeInit 1 */
   }
 
 }

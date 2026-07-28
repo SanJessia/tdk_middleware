@@ -21,15 +21,16 @@ Encoder::Encoder(float kp, float ki, float kd, float max_pwm)
 
 // 註冊編碼器
 void Encoder::attach(TIM_HandleTypeDef* enc_timer, float pulses_per_rev, 
-    TIM_HandleTypeDef* motor_timer, uint32_t motor_channel,GPIO_TypeDef* port, uint16_t pin1) {
+    TIM_HandleTypeDef* motor_timer, uint32_t motor_channel,GPIO_TypeDef* port1, uint16_t pin1, GPIO_TypeDef* port2, uint16_t pin2) {
     enc_htim = enc_timer;
     ppr = pulses_per_rev;
 
     pwm_htim = motor_timer;
     pwm_channel = motor_channel;
-    dir_port = port;
+    dir_port1 = port1;
     dir_pin1 = pin1;
-    //dir_pin2 = pin2;
+    dir_port2 = port2;
+    dir_pin2 = pin2;
 
     current_count = 0;
     last_count = 0;
@@ -107,10 +108,10 @@ void Encoder::update(float dt_seconds) {
     else if(power < -max_pwm_limit) power = -max_pwm_limit;
 
     if (power > 0) {
-        HAL_GPIO_WritePin(dir_port, dir_pin1, GPIO_PIN_SET); 
+        HAL_GPIO_WritePin(dir_port1, dir_pin1, GPIO_PIN_SET); 
         __HAL_TIM_SET_COMPARE(pwm_htim, pwm_channel, static_cast<uint32_t>(power));
     } else if (power < 0) {
-        HAL_GPIO_WritePin(dir_port, dir_pin1, GPIO_PIN_RESET); 
+        HAL_GPIO_WritePin(dir_port2, dir_pin2, GPIO_PIN_SET); 
         __HAL_TIM_SET_COMPARE(pwm_htim, pwm_channel, static_cast<uint32_t>(-power)); 
     } else {
         __HAL_TIM_SET_COMPARE(pwm_htim, pwm_channel, 0); 

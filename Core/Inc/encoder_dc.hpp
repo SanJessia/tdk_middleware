@@ -18,7 +18,8 @@ public:
     //hardware
     TIM_HandleTypeDef*  pwm_htim; // 指向硬體計時器的指標
     uint32_t pwm_channel;        // PWM 通道號碼 (TIM_CHANNEL_1, TIM_CHANNEL_2, ...)
-    GPIO_TypeDef* dir_port;          // PWM 對應的 GPIO 設定
+    GPIO_TypeDef* dir_port1;          // PWM 對應的 GPIO 設定
+    GPIO_TypeDef* dir_port2;          // PWM 對應的 GPIO 設定
     uint16_t dir_pin1;           // PWM 對應的 GPIO 腳位
     uint16_t dir_pin2;           // PWM 對應的 GPIO 腳位
 
@@ -51,7 +52,7 @@ public:
     Encoder(float kp, float ki, float kd, float max_pwm); 
 
     void attach(TIM_HandleTypeDef* timer, float pulses_per_rev, 
-        TIM_HandleTypeDef* motor_timer, uint32_t motor_channel,GPIO_TypeDef* port, uint16_t pin1);
+        TIM_HandleTypeDef* motor_timer, uint32_t motor_channel,GPIO_TypeDef* port, uint16_t pin1, GPIO_TypeDef* port2, uint16_t pin2);
     void update(float dt_seconds);
     void reset();
     void setTargetRPM(float rpm);
