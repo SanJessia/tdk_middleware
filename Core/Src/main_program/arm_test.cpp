@@ -33,7 +33,7 @@ int arm_init(void)
 	  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_4);
 
 	  HAL_TIM_PWM_Start(&htim12, TIM_CHANNEL_1);
-      
+
     
     servo_base.attach(&htim4, TIM_CHANNEL_1, 6.6667f, 1500);//PD12
     servo_rotate.attach(&htim4, TIM_CHANNEL_2, 6.6667f, 1500);//
@@ -68,7 +68,7 @@ int arm_test(void)
     homing();
     osDelay(1000);
 
-    servo_base.setTargetAfter(1000, 10.0f, 2000.0f);
+    servo_base.setTargetAfter(1000, -100.0f, 2000.0f);
     servo_rotate.setTargetAfter(1200, 7.0f, 1000.0f);
 
     //servo_rotate.setTargetAfter(2000, 120.0f, 1000.0f);

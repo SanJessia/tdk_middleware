@@ -18,6 +18,3 @@ bool LimitSwitch::checkInterrupt() {
 }
 
 // 輔助函式：即時讀取腳位狀態 (假設是 Pull-up，按下為 LOW)
-bool LimitSwitch::isPressed() {
-    return (HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_RESET);
-}

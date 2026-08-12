@@ -21,7 +21,6 @@ public:
     uint16_t getPin() const { return pin; }
     
     // 即時讀取狀態 (輔助用)
-    bool isPressed();
 };
 
 #endif // LIMIT_SW_HPP

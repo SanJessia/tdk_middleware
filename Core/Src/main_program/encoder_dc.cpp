@@ -146,6 +146,7 @@ void Encoder::updateAll(float dt_seconds) {
         }
     }
 }
+
 // --- 對外 C API 實作 ---
 extern "C" {
     // 這是給 main.c 裡面的 StartTask03 呼叫用的

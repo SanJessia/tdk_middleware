@@ -1,5 +1,6 @@
 "./Core/Inc/uros/uros_init.o"
 "./Core/Src/custom_memory_manager.o"
+"./Core/Src/forkpitch.o"
 "./Core/Src/freertos.o"
 "./Core/Src/main.o"
 "./Core/Src/microros_allocators.o"
